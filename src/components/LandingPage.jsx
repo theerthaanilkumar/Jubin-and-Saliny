@@ -626,28 +626,51 @@ export default function LandingPage({ preloadedBundle }) {
         className="absolute inset-0 w-full h-full block object-cover"
       />
 
-      {/* Title logo overlay at top center portion during landing start (visible frame 1 to 100, completely disappears before frame 101) */}
+      {/* Title logo & responsive scroll hint overlay at top center during landing start */}
       {isTitleActive && (
         <div
-          className="absolute top-[max(2rem,calc(env(safe-area-inset-top)+0.75rem))] sm:top-12 inset-x-0 flex justify-center items-center pointer-events-none z-20 transition-opacity duration-150"
+          className="absolute top-[max(1.75rem,calc(env(safe-area-inset-top)+0.6rem))] sm:top-8 md:top-10 inset-x-0 flex flex-col justify-start items-center pointer-events-none z-20 transition-opacity duration-150"
           style={{
             opacity: titleOpacity,
           }}
         >
-          {/* Mobile / Phone view: with decorative flourish line below date */}
+          {/* Mobile / Phone view */}
           <img
             src="/title.webp"
             alt="Wedding Title"
-            className="block sm:hidden w-36 max-w-[55%] h-auto object-contain"
+            className="block sm:hidden w-36 max-w-[55%] h-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
             loading="eager"
           />
-          {/* Desktop view: without decorative line below date */}
+          {/* Desktop view */}
           <img
             src="/title-desktop.webp"
             alt="Wedding Title"
-            className="hidden sm:block sm:w-44 max-w-[55%] h-auto object-contain"
+            className="hidden sm:block sm:w-44 md:w-48 max-w-[50%] h-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
             loading="eager"
           />
+
+          {/* Responsive Scroll hint placed cleanly below the date & flourish ornament */}
+          <div
+            className={`flex flex-col items-center justify-center mt-2.5 sm:mt-3 md:mt-3.5 transition-opacity duration-500 ${
+              frameIndex > 35 ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
+            <p className="font-cormorant italic font-bold text-[15px] sm:text-[17px] md:text-[18px] tracking-[0.2em] text-[#36441a] drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] select-none">
+              Scroll down to see our story
+            </p>
+            <svg
+              className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#36441a] mt-1 sm:mt-1.5 animate-bounce drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 19V5" />
+              <polyline points="5 12 12 5 19 12" />
+            </svg>
+          </div>
         </div>
       )}
 
@@ -837,27 +860,7 @@ export default function LandingPage({ preloadedBundle }) {
         />
       </div>
 
-      {/* Aesthetic top scroll hint at 25% from top (visible only on early frames) */}
-      <div
-        className={`absolute top-[24%] inset-x-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-500 z-20 ${frameIndex > 35 ? 'opacity-0' : 'opacity-100'
-          }`}
-      >
-        <p className="font-cormorant italic font-bold text-[16px] sm:text-[18px] tracking-[0.2em] text-[#36441a] drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]">
-          Scroll down to begin our story
-        </p>
-        <svg
-          className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#36441a] mt-1.5 animate-bounce drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 19V5" />
-          <polyline points="5 12 12 5 19 12" />
-        </svg>
-      </div>
+
 
       {/* Complete Wedding Invitation Card Overlay during Venue section (reveals line-by-line starting earlier at venue frame 75, disappears on frame 200) */}
       {isVenueCardActive && (
