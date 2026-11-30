@@ -649,17 +649,17 @@ export default function LandingPage({ preloadedBundle }) {
             loading="eager"
           />
 
-          {/* Responsive Scroll hint placed cleanly below the date & flourish ornament */}
+          {/* Responsive Scroll hint placed cleanly below the date & flourish ornament (white on desktop screens) */}
           <div
             className={`flex flex-col items-center justify-center mt-2.5 sm:mt-3 md:mt-3.5 transition-opacity duration-500 ${
               frameIndex > 35 ? 'opacity-0' : 'opacity-100'
             }`}
           >
-            <p className="font-cormorant italic font-bold text-[15px] sm:text-[17px] md:text-[18px] tracking-[0.2em] text-[#36441a] drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] select-none">
+            <p className="font-cormorant italic font-bold text-[15px] sm:text-[17px] md:text-[18px] tracking-[0.2em] text-[#36441a] sm:text-white drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] sm:drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] select-none">
               Scroll down to see our story
             </p>
             <svg
-              className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#36441a] mt-1 sm:mt-1.5 animate-bounce drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]"
+              className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#36441a] sm:text-white mt-1 sm:mt-1.5 animate-bounce drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)] sm:drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
