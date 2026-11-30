@@ -1096,28 +1096,24 @@ export default function LandingPage({ preloadedBundle }) {
         </div>
       )}
 
-      {/* Upward swipe / scroll prompt 4-chevron arrows on right side during Venue Card details section */}
+      {/* Upward swipe / scroll prompt 3-ribbon bold chevrons on right side during Venue Card details section */}
       {isVenueCardActive && (
         <div
-          className="absolute top-[54%] right-2.5 min-[380px]:right-3.5 sm:right-6 md:right-8 -translate-y-1/2 flex flex-col items-center pointer-events-none z-20 transition-opacity duration-300"
+          className="absolute top-[71%] min-[380px]:top-[72%] right-3.5 min-[380px]:right-4.5 sm:right-7 md:right-10 -translate-y-1/2 flex flex-col items-center pointer-events-none z-20 transition-opacity duration-300"
           style={{
             opacity: b7Opacity,
             transform: `translate3d(0, calc(-50% + ${b7Y}px), 0)`,
           }}
         >
           <svg
-            className="w-5 min-[360px]:w-[22px] sm:w-6 h-auto text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)] animate-pulse"
-            viewBox="0 0 24 64"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            className="w-10 min-[360px]:w-11 min-[400px]:w-12 sm:w-14 h-auto text-white/95 drop-shadow-[0_4px_10px_rgba(0,0,0,0.25)] animate-pulse"
+            viewBox="0 0 80 135"
+            fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            <path d="M 3 13 L 12 4 L 21 13" />
-            <path d="M 3 28 L 12 19 L 21 28" />
-            <path d="M 3 43 L 12 34 L 21 43" />
-            <path d="M 3 58 L 12 49 L 21 58" />
+            <path d="M 40 4 L 76 26 v 24 L 40 28 L 4 50 v -24 Z" />
+            <path d="M 40 39 L 76 61 v 24 L 40 63 L 4 85 v -24 Z" />
+            <path d="M 40 74 L 76 96 v 24 L 40 98 L 4 120 v -24 Z" />
           </svg>
         </div>
       )}
