@@ -23,6 +23,30 @@ const RSVP_GOOGLE_SCRIPT_URL =
   import.meta.env.VITE_RSVP_SHEET_URL ||
   'https://script.google.com/macros/s/AKfycbzGqQ25EibS_OVi99E3piaVTeLOxiUK8kqPrIl5hxa6hJfdtqbLFXjlDzHhV-OXD5UaBg/exec';
 
+const SWIPE_CHEVRONS_CONTAINER_CLASS =
+  'absolute top-[71%] min-[380px]:top-[72%] right-3.5 min-[380px]:right-4.5 sm:right-7 md:right-10 -translate-y-1/2 flex flex-col items-center pointer-events-none z-20';
+
+/**
+ * Shared 3-ribbon bold upward chevron scroll prompt rendered on both
+ * the initial landing scene and the venue details card at the same screen position.
+ */
+function SwipeChevronsPrompt({ className = '', style }) {
+  return (
+    <div className={`${SWIPE_CHEVRONS_CONTAINER_CLASS} ${className}`.trim()} style={style}>
+      <svg
+        className="w-10 min-[360px]:w-11 min-[400px]:w-12 sm:w-14 h-auto text-white/95 drop-shadow-[0_4px_10px_rgba(0,0,0,0.25)] animate-pulse"
+        viewBox="0 0 80 135"
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M 40 4 L 76 26 v 24 L 40 28 L 4 50 v -24 Z" />
+        <path d="M 40 39 L 76 61 v 24 L 40 63 L 4 85 v -24 Z" />
+        <path d="M 40 74 L 76 96 v 24 L 40 98 L 4 120 v -24 Z" />
+      </svg>
+    </div>
+  );
+}
+
 export default function LandingPage({ preloadedBundle }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -674,6 +698,15 @@ export default function LandingPage({ preloadedBundle }) {
         </div>
       )}
 
+      {/* Upward swipe / scroll prompt 3-ribbon bold chevrons on right side during landing start (same position as venue card) */}
+      {isTitleActive && (
+        <SwipeChevronsPrompt
+          className={`transition-opacity duration-500 ${
+            frameIndex > 35 ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+      )}
+
       {/* Venue location text overlay at top left (line-by-line fast fade in from frame 250, disappears on frame 400) */}
       {isVenueOverlayActive && (
         <div className="absolute top-[max(2.5rem,calc(env(safe-area-inset-top)+1rem))] sm:top-14 left-6 min-[360px]:left-7 sm:left-9 right-4 max-w-[320px] text-left pointer-events-none z-20">
@@ -1098,24 +1131,13 @@ export default function LandingPage({ preloadedBundle }) {
 
       {/* Upward swipe / scroll prompt 3-ribbon bold chevrons on right side during Venue Card details section */}
       {isVenueCardActive && (
-        <div
-          className="absolute top-[71%] min-[380px]:top-[72%] right-3.5 min-[380px]:right-4.5 sm:right-7 md:right-10 -translate-y-1/2 flex flex-col items-center pointer-events-none z-20 transition-opacity duration-300"
+        <SwipeChevronsPrompt
+          className="transition-opacity duration-300"
           style={{
             opacity: b7Opacity,
             transform: `translate3d(0, calc(-50% + ${b7Y}px), 0)`,
           }}
-        >
-          <svg
-            className="w-10 min-[360px]:w-11 min-[400px]:w-12 sm:w-14 h-auto text-white/95 drop-shadow-[0_4px_10px_rgba(0,0,0,0.25)] animate-pulse"
-            viewBox="0 0 80 135"
-            fill="currentColor"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M 40 4 L 76 26 v 24 L 40 28 L 4 50 v -24 Z" />
-            <path d="M 40 39 L 76 61 v 24 L 40 63 L 4 85 v -24 Z" />
-            <path d="M 40 74 L 76 96 v 24 L 40 98 L 4 120 v -24 Z" />
-          </svg>
-        </div>
+        />
       )}
 
       {/* Full-screen warm wedding beige background that smoothly fades in when sliding pass half screen (z-25) */}
